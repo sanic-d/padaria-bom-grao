@@ -14,9 +14,9 @@ A equipe da padaria usa o **painel administrativo do Django** para cadastrar pro
 ## Tecnologias
 
 - Python 3.10+
-- Django 5 (padrão MTV: Model–Template–View)
-- SQLite (banco padrão do Django)
-- HTML + CSS (sem frameworks externos, layout responsivo)
+- Django 5 
+- SQLite 
+- HTML + CSS 
 
 ## Como rodar
 
