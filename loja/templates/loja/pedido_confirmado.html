@@ -1,0 +1,23 @@
+{% extends "loja/base.html" %}
+
+{% block titulo %}Pedido {{ pedido.codigo }} · Padaria Bom Grão{% endblock %}
+
+{% block conteudo %}
+<section class="confirmacao">
+  <h1>Pedido recebido! 🎉</h1>
+  <p>Guarde o código abaixo para acompanhar o seu pedido:</p>
+  <p class="codigo">{{ pedido.codigo }}</p>
+  {% if pedido.tipo_entrega == "RETIRADA" %}
+    <p>Retire no <strong>balcão de pedidos online</strong>, sem pegar a fila do caixa.</p>
+  {% else %}
+    <p>Vamos entregar em: <strong>{{ pedido.endereco }}</strong></p>
+  {% endif %}
+</section>
+
+{% include "loja/_status_pedido.html" %}
+
+<div class="acoes">
+  <a href="{% url 'loja:acompanhar' %}?codigo={{ pedido.codigo }}" class="btn">Acompanhar pedido</a>
+  <a href="{% url 'loja:home' %}" class="btn btn-secundario">Voltar ao início</a>
+</div>
+{% endblock %}

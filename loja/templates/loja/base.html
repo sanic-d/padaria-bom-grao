@@ -1,0 +1,41 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Padaria Bom Grão{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'loja/css/style.css' %}">
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a class="logo" href="{% url 'loja:home' %}">🥖 Padaria <strong>Bom Grão</strong></a>
+      <nav class="menu">
+        <a href="{% url 'loja:home' %}">Início</a>
+        <a href="{% url 'loja:cardapio' %}">Cardápio</a>
+        <a href="{% url 'loja:acompanhar' %}">Acompanhar pedido</a>
+        <a href="{% url 'loja:sobre' %}">Sobre</a>
+        <a class="btn-carrinho" href="{% url 'loja:carrinho' %}">🛒 Carrinho <span class="badge">{{ carrinho_qtd }}</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      <div class="mensagens">
+        {% for message in messages %}
+          <div class="mensagem {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>Padaria Bom Grão · Aberta todos os dias, das 6h às 21h</p>
+      <p class="pequeno">Projeto acadêmico — Desenvolvimento Web com Django (IESB)</p>
+    </div>
+  </footer>
+</body>
+</html>

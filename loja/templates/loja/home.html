@@ -1,0 +1,41 @@
+{% extends "loja/base.html" %}
+
+{% block conteudo %}
+<section class="hero">
+  <div>
+    <h1>Pão quentinho, sem fila.</h1>
+    <p>Escolha seus produtos pelo site, retire no balcão de pedidos online ou receba em casa.</p>
+    <a class="btn btn-grande" href="{% url 'loja:cardapio' %}">Ver cardápio e pedir</a>
+  </div>
+  <div class="hero-emoji">🥐🥖🍞</div>
+</section>
+
+<section class="beneficios">
+  <div class="beneficio">
+    <span>⏱️</span>
+    <h3>Sem filas</h3>
+    <p>Faça o pedido antes e retire no balcão exclusivo no horário que escolher.</p>
+  </div>
+  <div class="beneficio">
+    <span>🛵</span>
+    <h3>Entrega em casa</h3>
+    <p>Não precisa sair de casa: levamos o pedido até você.</p>
+  </div>
+  <div class="beneficio">
+    <span>📍</span>
+    <h3>Acompanhe o pedido</h3>
+    <p>Use o código do pedido para saber se ele já está pronto.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Destaques do dia</h2>
+  <div class="grade-produtos">
+    {% for produto in destaques %}
+      {% include "loja/_produto_card.html" %}
+    {% empty %}
+      <p>Nenhum destaque cadastrado ainda.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

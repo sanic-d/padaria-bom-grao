@@ -1,0 +1,24 @@
+{% extends "loja/base.html" %}
+
+{% block titulo %}Sobre · Padaria Bom Grão{% endblock %}
+
+{% block conteudo %}
+<h1>Sobre a padaria</h1>
+<div class="duas-colunas">
+  <div>
+    <p>A Padaria Bom Grão faz pão fresco todos os dias. Para acabar com as filas longas e facilitar a vida de quem não pode vir até a loja, criamos este site: agora você escolhe os produtos, faz o pedido e escolhe se quer retirar no balcão de pedidos online ou receber em casa.</p>
+    <h2>Como funciona</h2>
+    <ol>
+      <li>Escolha os produtos no <a href="{% url 'loja:cardapio' %}">cardápio</a>.</li>
+      <li>Finalize o pedido informando nome, telefone e se quer retirada ou entrega.</li>
+      <li>Guarde o código e acompanhe o andamento pela página <a href="{% url 'loja:acompanhar' %}">Acompanhar pedido</a>.</li>
+    </ol>
+  </div>
+  <aside class="resumo">
+    <h2>Funcionamento</h2>
+    <p>Todos os dias, das 6h às 21h</p>
+    <h2>Contato</h2>
+    <p>Telefone: (61) 3000-0000<br>E-mail: contato@padariabomgrao.com.br</p>
+  </aside>
+</div>
+{% endblock %}

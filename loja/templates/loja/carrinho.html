@@ -1,0 +1,50 @@
+{% extends "loja/base.html" %}
+
+{% block titulo %}Carrinho · Padaria Bom Grão{% endblock %}
+
+{% block conteudo %}
+<h1>Seu carrinho</h1>
+
+{% if itens %}
+<table class="tabela">
+  <thead>
+    <tr><th>Produto</th><th>Preço</th><th>Quantidade</th><th>Subtotal</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for item in itens %}
+    <tr>
+      <td>{{ item.produto.emoji }} {{ item.produto.nome }}</td>
+      <td>R$ {{ item.produto.preco|floatformat:2 }}</td>
+      <td>
+        <form method="post" action="{% url 'loja:atualizar_carrinho' item.produto.id %}" class="form-inline">
+          {% csrf_token %}
+          <input type="number" name="quantidade" value="{{ item.quantidade }}" min="0" max="99" aria-label="Quantidade">
+          <button type="submit" class="btn btn-secundario">Atualizar</button>
+        </form>
+      </td>
+      <td>R$ {{ item.subtotal|floatformat:2 }}</td>
+      <td>
+        <form method="post" action="{% url 'loja:remover_carrinho' item.produto.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn-link">Remover</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr><td colspan="3"><strong>Total</strong></td><td colspan="2"><strong>R$ {{ total|floatformat:2 }}</strong></td></tr>
+  </tfoot>
+</table>
+
+<div class="acoes">
+  <a href="{% url 'loja:cardapio' %}" class="btn btn-secundario">Continuar comprando</a>
+  <a href="{% url 'loja:finalizar_pedido' %}" class="btn btn-grande">Finalizar pedido</a>
+</div>
+{% else %}
+  <div class="vazio">
+    <p>Seu carrinho está vazio.</p>
+    <a href="{% url 'loja:cardapio' %}" class="btn">Ver cardápio</a>
+  </div>
+{% endif %}
+{% endblock %}

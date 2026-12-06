@@ -1,0 +1,22 @@
+{% extends "loja/base.html" %}
+
+{% block titulo %}Acompanhar pedido · Padaria Bom Grão{% endblock %}
+
+{% block conteudo %}
+<h1>Acompanhar pedido</h1>
+
+<form method="get" class="busca">
+  {{ form.codigo }}
+  <button type="submit" class="btn">Consultar</button>
+</form>
+{% for erro in form.codigo.errors %}<p class="erro">{{ erro }}</p>{% endfor %}
+
+{% if nao_encontrado %}
+  <div class="mensagem warning">Nenhum pedido encontrado com esse código.</div>
+{% endif %}
+
+{% if pedido %}
+  <h2>Pedido {{ pedido.codigo }}</h2>
+  {% include "loja/_status_pedido.html" %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+<div class="pedido-detalhe">
+  <p><strong>Cliente:</strong> {{ pedido.nome_cliente }} · <strong>Tipo:</strong> {{ pedido.get_tipo_entrega_display }}{% if pedido.horario %} · <strong>Horário:</strong> {{ pedido.horario|time:"H:i" }}{% endif %}</p>
+
+  {% if pedido.status == "CANCELADO" %}
+    <div class="mensagem error">Este pedido foi cancelado. Em caso de dúvida, ligue para a padaria.</div>
+  {% else %}
+    <ol class="linha-tempo">
+      {% for etapa in pedido.etapas %}
+        <li class="{% if etapa.feito %}feito{% endif %} {% if etapa.atual %}atual{% endif %}">{{ etapa.nome }}</li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+
+  <table class="tabela">
+    <tbody>
+      {% for item in pedido.itens.all %}
+        <tr><td>{{ item.quantidade }}x {{ item.produto.nome }}</td><td>R$ {{ item.subtotal|floatformat:2 }}</td></tr>
+      {% endfor %}
+      {% if pedido.taxa_entrega %}
+        <tr><td>Taxa de entrega</td><td>R$ {{ pedido.taxa_entrega|floatformat:2 }}</td></tr>
+      {% endif %}
+    </tbody>
+    <tfoot>
+      <tr><td><strong>Total</strong></td><td><strong>R$ {{ pedido.total|floatformat:2 }}</strong></td></tr>
+    </tfoot>
+  </table>
+</div>

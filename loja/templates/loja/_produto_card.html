@@ -1,0 +1,12 @@
+<article class="card-produto">
+  <div class="emoji">{{ produto.emoji }}</div>
+  <h3>{{ produto.nome }}</h3>
+  <p class="descricao">{{ produto.descricao }}</p>
+  <p class="preco">R$ {{ produto.preco|floatformat:2 }} <span>/ {{ produto.unidade }}</span></p>
+  <form method="post" action="{% url 'loja:adicionar_carrinho' produto.id %}" class="form-adicionar">
+    {% csrf_token %}
+    <input type="hidden" name="proximo" value="{{ request.get_full_path }}">
+    <input type="number" name="quantidade" value="1" min="1" max="99" aria-label="Quantidade">
+    <button type="submit" class="btn">Adicionar</button>
+  </form>
+</article>
